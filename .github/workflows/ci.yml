@@ -1,0 +1,107 @@
+name: Lab 06 Full-Stack CI Quality Pipeline
+
+on:
+  push:
+    branches: [main, lab-06-release]
+  pull_request:
+
+jobs:
+  hw1-server-gate:
+    name: HW1 Express 5 + Mongoose 8 API
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: HW/HW1/server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: HW/HW1/server/package-lock.json
+      - run: npm ci
+      - name: TypeScript Strict Check
+        run: npm run typecheck
+      - name: ESLint Security and Hygiene Check
+        run: npm run lint
+      - name: Vitest + Supertest API Suite
+        run: npm test
+
+  hw1-client-gate:
+    name: HW1 React 19 Client + Playwright WCAG 2.2 AA
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: HW/HW1/client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: HW/HW1/client/package-lock.json
+      - run: npm ci
+      - name: TypeScript Strict Check
+        run: npm run typecheck
+      - name: ESLint Check
+        run: npm run lint
+      - name: Vitest Unit Tests
+        run: npm test
+      - name: Production Build
+        run: npm run build
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Playwright E2E and Axe WCAG 2.2 AA
+        run: npm run test:e2e
+
+  hw2-mcp-agent-gate:
+    name: HW2 MCP Server v2 + ToolLoopAgent
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: HW/HW2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: HW/HW2/package-lock.json
+      - run: npm ci
+      - name: TypeScript Strict Check
+        run: npm run typecheck
+      - name: ESLint Check
+        run: npm run lint
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Vitest MCP & Agent Integration Suite
+        run: npm test
+      - name: Build MCP Package
+        run: npm run build
+
+  hw3-mandanfc-gate:
+    name: HW3 Man Dan FC Streak Tracker + Observability
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: HW/HW3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: HW/HW3/package-lock.json
+      - run: npm ci
+      - name: TypeScript Strict Check
+        run: npm run typecheck
+      - name: ESLint Check
+        run: npm run lint
+      - name: Vitest Streak-Edge & Observability Tests
+        run: npm test
+      - name: Production Build
+        run: npm run build
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Playwright E2E and Axe WCAG 2.2 AA
+        run: npm run test:e2e
