@@ -1,0 +1,32 @@
+{
+  "name": "lab06-hw2-mcp-qa-agent",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:stdio": "tsx src/index.ts",
+    "dev:http": "tsx src/httpServer.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^3.0.0",
+    "@axe-core/playwright": "^4.10.2",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "ai": "^7.1.0",
+    "dotenv": "^17.0.0",
+    "playwright": "^1.53.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.28.0",
+    "@types/node": "^24.0.0",
+    "eslint": "^9.28.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.33.1",
+    "vitest": "^3.2.2"
+  }
+}

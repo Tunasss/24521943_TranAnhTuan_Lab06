@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Intentional A11y Defect Fixture — HW2</title>
+    <style>
+      body { background: #ffffff; color: #333333; font-family: system-ui, sans-serif; padding: 24px; }
+      .low-contrast { color: #bbbbbb; background: #ffffff; }
+      .fake-btn { display: inline-block; padding: 8px 14px; background: #2563eb; color: #ffffff; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Intentional Accessibility Test Fixture</h1>
+      <h4>Skipped Heading Level (h1 directly to h4)</h4>
+      <p class="low-contrast">Low contrast helper text violating WCAG 2.2 AA contrast ratio.</p>
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Crect width='120' height='60' fill='%231e293b'/%3E%3C/svg%3E" width="120" height="60" />
+      <div>
+        <button type="button"></button>
+        <div class="fake-btn" onclick="window.__clicked = true">Clickable Div Action</div>
+      </div>
+    </main>
+  </body>
+</html>
